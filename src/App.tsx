@@ -1,28 +1,18 @@
 import './App.css'
-import Counter, { CounterProfile } from './components/Counter'
-import Button from './components/Button'
-import { useState } from 'react'
-import TodoPage from './pages/TodoPage'
+import TodoForm from './components/TodoForm'
+import TodoList from './components/TodoList'
+import { TodoProvider } from './context/TodoProvider'
+
 
 function App() {
-  const [counter, setCounter] = useState(0)
-
   return (
-    <>
-    <Counter text={counter}/>
-    <Button text={"Add"} 
-    eventOnClick={() => {
-      setCounter(counter + 1)
-      }}
-      />
-
-      {counter>10? (<CounterProfile text={"Hore udah lebih dari sepuluh"}/>): (<CounterProfile text={"Belum sampai sepuluh"}/>)}
-
-    
-    <hr style={{ margin: "20px 0" }} />
-      <TodoPage />
-      
-    </>
+    <TodoProvider>
+    <div className="flex flex-col items-center h-screen justify-center">
+      <h1 className="mb-8 font-semibold">ToDo App</h1>
+      <TodoForm/>
+      <TodoList/>
+    </div>
+      </TodoProvider>
   )
 }
 
